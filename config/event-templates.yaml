@@ -30,10 +30,11 @@ pt:
       title  : "Cannot get ATR data for {{.symbol}}"
       message: |
         The position optimization process for the percent volatility model has been aborted because it was not possible 
-        to get ATR data from the Data Collector. The system under optimization was '{{.system}}'
+        to get ATR data from the Data Collector. The system under optimization was '{{.system}}' and the error was '{{.error}}'.
     cannotFindAtr:
       level  : ERROR
-      title  : "Cannot some ATR values for {{.symbol}}"
+      title  : "Cannot find some ATR values for {{.symbol}}"
       message: |
         The position optimization process for the percent volatility model has been aborted because it was not possible 
-        to find the ATR for some dates. Check the data product health. The system under optimization was '{{.system}}'
+        to find the ATR value for some dates. Check the data product health. The system under optimization was '{{.system}}'
+        and the error was '{{.error}}'.
