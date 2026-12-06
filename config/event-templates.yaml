@@ -23,6 +23,12 @@ dc:
         The virtual instrument ({{.virtual}}) is available but it will contain discontinuities on rollover dates.
         Please, check data availability with your provider ({{.system}} in this case).
 
+    syncInstruments:
+      level  : INFO
+      title  : "New data instruments for {{.root}}"
+      message: |
+        The sync process added the following data instruments for {{.root}} : {{.instruments}}
+
 pt:
   position:
     cannotRetrieveAtr:
