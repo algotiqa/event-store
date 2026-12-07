@@ -17,8 +17,26 @@ import (
 
 //=============================================================================
 
+func GetNewEventsCount(tx *gorm.DB, c *auth.Context) (int64, error) {
+	return db.GetNewEventsCount(tx, c.Session.Username)
+}
+
+//=============================================================================
+
 func GetEvents(tx *gorm.DB, c *auth.Context) (*[]db.Event, error) {
-	return db.GetEventsByUser(tx, c.Session.Username)
+	return db.GetEvents(tx, c.Session.Username, 1000)
+}
+
+//=============================================================================
+
+func SetEventsAsViewed(tx *gorm.DB, c *auth.Context, ids []uint) error {
+	return db.SetEventsAsViewed(tx, c.Session.Username, ids)
+}
+
+//=============================================================================
+
+func DeleteEvents(tx *gorm.DB, c *auth.Context, ids []uint) error {
+	return db.DeleteEvents(tx, c.Session.Username, ids)
 }
 
 //=============================================================================

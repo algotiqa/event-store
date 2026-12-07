@@ -25,7 +25,10 @@ func Init(router *gin.Engine, cfg *app.Config, logger *slog.Logger) {
 
 	ctrl := auth.NewOidcController(cfg.Authentication.Authority, req.GetDefaultClient(), logger, cfg)
 
-	router.GET("/api/event/v1/events", ctrl.Secure(getEvents, roles.Admin_User))
+	router.GET   ("/api/event/v1/counts", ctrl.Secure(GetNewEventsCount, roles.Admin_User))
+	router.GET   ("/api/event/v1/events", ctrl.Secure(getEvents,         roles.Admin_User))
+	router.PUT   ("/api/event/v1/events", ctrl.Secure(setEventsAsViewed, roles.Admin_User))
+	router.DELETE("/api/event/v1/events", ctrl.Secure(deleteEvents,      roles.Admin_User))
 }
 
 //=============================================================================

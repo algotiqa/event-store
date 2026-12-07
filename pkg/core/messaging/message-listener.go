@@ -96,12 +96,13 @@ func handleNewEvent(ev *SentEvent) bool {
 	//--- Store event
 
 	dvE := db.Event{
-		Username:   ev.Username,
-		EventDate:  ev.EventDate,
-		Level:      level,
-		Title:      title,
-		Message:    message,
+		Username  : ev.Username,
+		EventDate : ev.EventDate,
+		Level     : level,
+		Title     : title,
+		Message   : message,
 		Parameters: params,
+		Viewed    : false,
 	}
 
 	err = dbms.RunInTransaction(func(tx *gorm.DB) error {
@@ -130,12 +131,12 @@ func getTitleAndMessage(code string) (string, string, msg.EventLevel) {
 
 func convertLevel(level string) msg.EventLevel {
 	switch level {
-	case "INFO":
-		return msg.EventLevelInfo
-	case "WARN":
-		return msg.EventLevelWarning
-	default:
-		return msg.EventLevelError
+		case "INFO":
+			return msg.EventLevelInfo
+		case "WARN":
+			return msg.EventLevelWarning
+		default:
+			return msg.EventLevelError
 	}
 }
 

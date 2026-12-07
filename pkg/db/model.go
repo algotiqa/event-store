@@ -29,6 +29,7 @@ type Event struct {
 	Title      string         `json:"title"`
 	Message    string         `json:"message"`
 	Parameters []byte         `json:"parameters"`
+	Viewed     bool           `json:"viewed"`
 }
 
 //=============================================================================
