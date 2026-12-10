@@ -14,6 +14,7 @@ import (
 
 	"github.com/algotiqa/core/auth"
 	"github.com/algotiqa/core/dbms"
+	"github.com/algotiqa/core/req"
 	"github.com/algotiqa/core/ws"
 	"github.com/algotiqa/event-store/pkg/business"
 	"gorm.io/gorm"
@@ -22,7 +23,7 @@ import (
 //=============================================================================
 
 type EventCountMessage struct {
-	Count int64  `json:"count"`
+	Count int64 `json:"count"`
 }
 
 //=============================================================================
@@ -69,7 +70,7 @@ func getEvents(c *auth.Context) {
 //=============================================================================
 
 func setEventsAsViewed(c *auth.Context) {
-	ids, err := c.GetIdsFromUrl()
+	ids, err := getEventIds(c)
 
 	if err == nil {
 		err = dbms.RunInTransaction(func(tx *gorm.DB) error {
@@ -87,7 +88,7 @@ func setEventsAsViewed(c *auth.Context) {
 //=============================================================================
 
 func deleteEvents(c *auth.Context) {
-	ids, err := c.GetIdsFromUrl()
+	ids, err := getEventIds(c)
 
 	if err == nil {
 		err = dbms.RunInTransaction(func(tx *gorm.DB) error {
@@ -106,6 +107,22 @@ func deleteEvents(c *auth.Context) {
 //===
 //=== Private functions
 //===
+//=============================================================================
+
+func getEventIds(c *auth.Context) ([]uint, error) {
+	ids, err := c.GetIdsFromUrl()
+
+	if err != nil {
+		return nil, err
+	}
+
+	if len(ids) == 0 {
+		return nil, req.NewBadRequestError("Parameter 'id' is missing or empty")
+	}
+
+	return ids, nil
+}
+
 //=============================================================================
 
 func getNewEventsCount(c *auth.Context) (int64, error) {
