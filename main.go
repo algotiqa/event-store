@@ -17,6 +17,7 @@ import (
 	"github.com/algotiqa/core/req"
 	"github.com/algotiqa/event-store/pkg/app"
 	"github.com/algotiqa/event-store/pkg/core/messaging"
+	"github.com/algotiqa/event-store/pkg/core/process"
 	"github.com/algotiqa/event-store/pkg/service"
 
 	"log/slog"
@@ -37,6 +38,7 @@ func main() {
 	initClients()
 	dbms.InitDatabase(&cfg.Database)
 	auth.InitAuthentication(&cfg.Authentication)
+	process.Init(cfg)
 	msg.InitMessaging(&cfg.Messaging)
 	service.Init(engine, cfg, logger)
 	messaging.InitMessageListener()

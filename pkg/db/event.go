@@ -68,8 +68,10 @@ func DeleteEvents(tx *gorm.DB, username string, ids []uint) error {
 
 //=============================================================================
 
-func PurgeEvents(tx *gorm.DB, date time.Time) error {
-	return tx.Delete(&Event{}, "event_date <= ?", date).Error
+func PurgeEvents(tx *gorm.DB, date time.Time) (int64, error) {
+	tx = tx.Delete(&Event{}, "event_date <= ?", date)
+
+	return tx.RowsAffected, tx.Error
 }
 
 //=============================================================================

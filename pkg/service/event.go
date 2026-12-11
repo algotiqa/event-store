@@ -15,28 +15,10 @@ import (
 	"github.com/algotiqa/core/auth"
 	"github.com/algotiqa/core/dbms"
 	"github.com/algotiqa/core/req"
-	"github.com/algotiqa/core/ws"
 	"github.com/algotiqa/event-store/pkg/business"
+	"github.com/algotiqa/event-store/pkg/core/websocket"
 	"gorm.io/gorm"
 )
-
-//=============================================================================
-
-type EventCountMessage struct {
-	Count int64 `json:"count"`
-}
-
-//=============================================================================
-
-func NewEventCountMessage(count int64) *EventCountMessage {
-	return &EventCountMessage{
-		Count: count,
-	}
-}
-
-//=============================================================================
-
-var eventHub = ws.NewHub()
 
 //=============================================================================
 
@@ -48,7 +30,7 @@ func fireNewEventsCount(c *auth.Context) {
 		return
 	}
 
-	eventHub.Send(c.Session.Username, NewEventCountMessage(count))
+	websocket.EventCountHub.Send(c.Session.Username, websocket.NewEventCountMessage(count))
 }
 
 //=============================================================================

@@ -18,6 +18,7 @@ import (
 
 	"github.com/algotiqa/core/dbms"
 	"github.com/algotiqa/core/msg"
+	"github.com/algotiqa/event-store/pkg/core/websocket"
 	"github.com/algotiqa/event-store/pkg/db"
 	"gorm.io/gorm"
 )
@@ -106,7 +107,16 @@ func handleNewEvent(ev *SentEvent) bool {
 	}
 
 	err = dbms.RunInTransaction(func(tx *gorm.DB) error {
-		return db.AddEvent(tx, &dvE)
+		errTx := db.AddEvent(tx, &dvE)
+		if errTx == nil {
+			var count int64
+			count, errTx = db.GetNewEventsCount(tx, ev.Username)
+			if errTx == nil {
+				websocket.EventCountHub.Send(ev.Username, websocket.NewEventCountMessage(count))
+			}
+		}
+
+		return errTx
 	})
 
 	if err != nil {
